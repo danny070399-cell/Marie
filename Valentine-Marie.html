@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentin 💘</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9ecf, #ff4d88);
+    overflow: hidden;
+    color: white;
+    transition: background 0.2s;
+}
+
+h1 {
+    margin-top: 15vh;
+    font-size: 2.2em;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background-color: #ff0066;
+    color: white;
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff0066;
+    position: absolute;
+}
+
+#begText {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.heart, .emoji, .crazyText {
+    position: absolute;
+    pointer-events: none;
+}
+
+.heart {
+    font-size: 25px;
+    animation: float 4s linear forwards;
+}
+
+.emoji {
+    font-size: 30px;
+    animation: spinFloat 4s linear forwards;
+}
+
+.crazyText {
+    font-size: 28px;
+    font-weight: bold;
+    animation: spin 3s linear forwards;
+    text-shadow: 0 0 20px white, 0 0 40px hotpink;
+}
+
+.flash {
+    animation: flash 0.2s alternate 10;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-300px); opacity: 0; }
+}
+
+@keyframes spinFloat {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(-400px) rotate(720deg); opacity: 0; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg) scale(0.5); opacity: 1; }
+    to { transform: rotate(360deg) scale(1.5); opacity: 0; }
+}
+
+@keyframes flash {
+    from { background: #ff4d88; }
+    to { background: #ffffff; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Marie Thubis, vil du være min valentin? 💖</h1>
+
+<div class="buttons">
+    <button id="yesBtn">JA 💘</button>
+    <button id="noBtn">NEI</button>
+</div>
+
+<div id="begText"></div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const begText = document.getElementById("begText");
+
+let noScale = 1;
+let yesScale = 1;
+let begCount = 0;
+
+noBtn.style.left = "60%";
+noBtn.style.top = "0px";
+
+noBtn.addEventListener("click", function() {
+    begCount++;
+    begText.textContent = "pls ".repeat(begCount) + "🥺";
+
+    noScale *= 0.75;
+    noBtn.style.transform = `scale(${noScale})`;
+
+    yesScale *= 1.2;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 50;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+});
+
+yesBtn.addEventListener("click", function() {
+
+    // Flash-effekt
+    document.body.classList.add("flash");
+    setTimeout(() => document.body.classList.remove("flash"), 2000);
+
+    // Hjerter + emojis
+    const emojis = ["❤️","💖","💘","💍","✨","🔥","🌈","💞"];
+
+    for (let i = 0; i < 200; i++) {
+        const element = document.createElement("div");
+        element.classList.add(Math.random() > 0.5 ? "heart" : "emoji");
+        element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        element.style.left = Math.random() * window.innerWidth + "px";
+        element.style.top = Math.random() * window.innerHeight + "px";
+        element.style.fontSize = (Math.random() * 30 + 20) + "px";
+        document.body.appendChild(element);
+        setTimeout(() => element.remove(), 4000);
+    }
+
+    // Kaotisk tekst
+    const texts = [
+        "BEST DECISION EVER 💥",
+        "BEST FOR DEG 💖",
+        "DANNY ER BEST 😎",
+        "LOVE WINS 💘",
+        "ICONIC MOVE ✨"
+    ];
+
+    for (let i = 0; i < 20; i++) {
+        const text = document.createElement("div");
+        text.classList.add("crazyText");
+        text.innerHTML = texts[Math.floor(Math.random() * texts.length)];
+        text.style.left = Math.random() * window.innerWidth + "px";
+        text.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(text);
+        setTimeout(() => text.remove(), 3000);
+    }
+});
+</script>
+
+</body>
+</html>
