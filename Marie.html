@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Vil du være min valentin?</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #ff9ecf, #ff4d88);
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 100px;
+        font-size: 2.5em;
+        color: white;
+    }
+
+    .buttons {
+        margin-top: 40px;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.2s;
+    }
+
+    #yesBtn {
+        background-color: #ff0066;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff0066;
+        position: absolute;
+    }
+
+    #begText {
+        margin-top: 20px;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: float 3s linear forwards;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-200px);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Marie Thubis, vil du være min valentin? 💖</h1>
+
+<div class="buttons">
+    <button id="yesBtn">JA 💘</button>
+    <button id="noBtn">NEI</button>
+</div>
+
+<div id="begText"></div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const begText = document.getElementById("begText");
+
+    let noScale = 1;
+
+    // Når man trykker NEI
+    noBtn.addEventListener("click", function() {
+        begText.textContent = "pls pls pls 🥺";
+
+        // Gjør knappen mindre
+        noScale *= 0.8;
+        noBtn.style.transform = `scale(${noScale})`;
+
+        // Flytt knappen tilfeldig
+        const maxX = window.innerWidth - 100;
+        const maxY = window.innerHeight - 50;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    });
+
+    // Når man trykker JA
+    yesBtn.addEventListener("click", function() {
+        for (let i = 0; i < 100; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = Math.random() * window.innerHeight + "px";
+            heart.style.fontSize = (Math.random() * 30 + 20) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    });
+</script>
+
+</body>
+</html>
